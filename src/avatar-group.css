@@ -1,0 +1,100 @@
+/* =========================================================================
+   .avatar-group — overlapping avatar stack component
+   =========================================================================
+   A horizontal stack of circular avatars that overlap each other, are
+   separated by a coloured ring (border), and spread apart on hover.
+
+   All tuning is exposed through CSS custom properties so a single class can
+   be themed/sized without touching the rules below.
+   ------------------------------------------------------------------------- */
+
+.avatar-group {
+  /* --- public knobs ---------------------------------------------------- */
+  --avatar-size: 40px;          /* diameter of each avatar                 */
+  --avatar-overlap: 14px;       /* how far each avatar slides over the one
+                                   to its left (the "overlap offset")      */
+  --avatar-border: 2px;         /* width of the separator ring             */
+  --avatar-border-color: #ffffff;
+  --avatar-expand-gap: 4px;     /* spacing between avatars while expanded   */
+  --avatar-bg: #e2e8f0;         /* fallback background (for initials)       */
+  --avatar-fg: #475569;         /* text colour for initials / "+N" chip     */
+
+  display: inline-flex;
+  align-items: center;
+  /* The first avatar's ring would otherwise sit flush against the group
+     edge; a little padding keeps it visually balanced. */
+  padding: var(--avatar-border);
+}
+
+/* ---- the avatar itself (works for <img> or a <span> with initials) ----- */
+.avatar-group .avatar {
+  box-sizing: border-box;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: 50%;
+
+  /* The ring acts as the separator line between overlapping avatars. */
+  border: var(--avatar-border) solid var(--avatar-border-color);
+
+  /* Negative margin pulls each avatar over its left-hand neighbour to
+     create the overlap. */
+  margin-left: calc(-1 * var(--avatar-overlap));
+
+  /* Image avatars: cover the circle. */
+  object-fit: cover;
+  background-color: var(--avatar-bg);
+
+  /* Initials / "+N" avatars: centre the text. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 calc(var(--avatar-size) / 2.8) / 1
+        system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--avatar-fg);
+  user-select: none;
+
+  position: relative;
+  transition: margin-left .25s ease, transform .2s ease;
+}
+
+/* The left-most avatar must not be pulled off the edge. */
+.avatar-group .avatar:first-child {
+  margin-left: 0;
+}
+
+/* ---- hover: spread the whole group apart ------------------------------- */
+.avatar-group:hover .avatar {
+  margin-left: var(--avatar-expand-gap);
+}
+.avatar-group:hover .avatar:first-child {
+  margin-left: 0;
+}
+
+/* ---- hover: lift the avatar the cursor is over so it reads clearly ----- */
+.avatar-group .avatar:hover {
+  z-index: 5;
+  transform: translateY(-4px);
+}
+
+/* ---- the trailing "+N more" chip -------------------------------------- */
+.avatar-group .avatar--more {
+  background-color: var(--avatar-bg);
+  color: var(--avatar-fg);
+  cursor: default;
+}
+
+/* =========================================================================
+   Size variants — just re-declare the relevant custom properties.
+   ========================================================================= */
+.avatar-group--sm {
+  --avatar-size: 28px;
+  --avatar-overlap: 10px;
+  --avatar-border: 2px;
+}
+
+.avatar-group--lg {
+  --avatar-size: 56px;
+  --avatar-overlap: 20px;
+  --avatar-border: 3px;
+  --avatar-expand-gap: 6px;
+}

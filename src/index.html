@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>.avatar-group 头像群组组件 · 使用文档</title>
+  <link rel="stylesheet" href="avatar-group.css">
+  <style>
+    /* ---- page chrome only (not part of the component) ---- */
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", sans-serif;
+      color: #1e293b;
+      background: #f8fafc;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 48px 24px 96px; }
+    h1 { font-size: 2rem; margin: 0 0 .25em; }
+    h2 { font-size: 1.3rem; margin: 2.4em 0 .6em; padding-bottom: .3em; border-bottom: 1px solid #e2e8f0; }
+    h3 { font-size: 1.02rem; margin: 1.6em 0 .4em; }
+    p  { margin: .6em 0; }
+    .lede { color: #475569; font-size: 1.08rem; }
+    code { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: .9em; }
+    p code, li code, td code { background: #eef2f7; padding: .12em .4em; border-radius: 4px; }
+    pre {
+      background: #0f172a; color: #e2e8f0; border-radius: 10px;
+      padding: 16px 18px; overflow-x: auto; font-size: .86rem; line-height: 1.55;
+    }
+    pre code { font-family: inherit; }
+    .demo {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 28px; margin: 14px 0;
+      display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+    }
+    .demo + pre { margin-top: -2px; border-top-left-radius: 0; border-top-right-radius: 0; }
+    .demo .label { font-size: .85rem; color: #64748b; }
+    table { border-collapse: collapse; width: 100%; margin: .8em 0; font-size: .92rem; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { color: #334155; font-weight: 600; background: #f1f5f9; }
+    .tip {
+      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px;
+      padding: 12px 16px; margin: 1em 0; font-size: .94rem;
+    }
+    footer { margin-top: 64px; color: #94a3b8; font-size: .85rem; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>.avatar-group 头像群组组件</h1>
+  <p class="lede">
+    一组水平排列、相互重叠的圆形头像，使用边框作为分隔线，并在 hover 时展开。
+    全部行为通过 CSS 变量控制，纯 CSS、零依赖。
+  </p>
+  <p>引入样式：<code>&lt;link rel="stylesheet" href="avatar-group.css"&gt;</code></p>
+
+  <!-- ================= 基本用法 ================= -->
+  <h2>基本用法</h2>
+  <p>容器使用 <code>.avatar-group</code>，每个头像使用 <code>.avatar</code>。头像可以是 <code>&lt;img&gt;</code>，也可以是带首字母的 <code>&lt;span&gt;</code>。</p>
+
+  <div class="demo">
+    <div class="avatar-group">
+      <span class="avatar" style="background:#fca5a5;color:#7f1d1d">A</span>
+      <span class="avatar" style="background:#93c5fd;color:#1e3a8a">B</span>
+      <span class="avatar" style="background:#86efac;color:#14532d">C</span>
+      <span class="avatar" style="background:#fcd34d;color:#78350f">D</span>
+    </div>
+    <span class="label">← 鼠标移上去试试展开效果</span>
+  </div>
+<pre><code>&lt;div class="avatar-group"&gt;
+  &lt;img class="avatar" src="u1.jpg" alt="Ann"&gt;
+  &lt;img class="avatar" src="u2.jpg" alt="Bob"&gt;
+  &lt;span class="avatar"&gt;C&lt;/span&gt;        &lt;!-- 也可用首字母占位 --&gt;
+&lt;/div&gt;</code></pre>
+
+  <!-- ================= 重叠偏移 ================= -->
+  <h2>1 · 重叠偏移（overlap offset）</h2>
+  <p>
+    重叠由每个头像的<strong>负 <code>margin-left</code></strong> 实现——后一个头像被拉到前一个之上。
+    偏移量由 <code>--avatar-overlap</code> 控制，第一个头像不应用负边距。源序中靠后的头像默认叠在上层。
+  </p>
+  <p>调大 / 调小这个变量即可改变拥挤程度：</p>
+
+  <div class="demo">
+    <div>
+      <div class="label">紧凑 <code>--avatar-overlap: 22px</code></div>
+      <div class="avatar-group" style="--avatar-overlap:22px">
+        <span class="avatar" style="background:#fca5a5;color:#7f1d1d">A</span>
+        <span class="avatar" style="background:#93c5fd;color:#1e3a8a">B</span>
+        <span class="avatar" style="background:#86efac;color:#14532d">C</span>
+        <span class="avatar" style="background:#fcd34d;color:#78350f">D</span>
+      </div>
+    </div>
+    <div>
+      <div class="label">宽松 <code>--avatar-overlap: 6px</code></div>
+      <div class="avatar-group" style="--avatar-overlap:6px">
+        <span class="avatar" style="background:#fca5a5;color:#7f1d1d">A</span>
+        <span class="avatar" style="background:#93c5fd;color:#1e3a8a">B</span>
+        <span class="avatar" style="background:#86efac;color:#14532d">C</span>
+        <span class="avatar" style="background:#fcd34d;color:#78350f">D</span>
+      </div>
+    </div>
+  </div>
+<pre><code>&lt;div class="avatar-group" style="--avatar-overlap: 22px"&gt; … &lt;/div&gt;
+
+/* 关键规则（节选自 avatar-group.css） */
+.avatar-group .avatar            { margin-left: calc(-1 * var(--avatar-overlap)); }
+.avatar-group .avatar:first-child{ margin-left: 0; }</code></pre>
+
+  <!-- ================= 边框分隔线 ================= -->
+  <h2>2 · 边框分隔线（separator ring）</h2>
+  <p>
+    每个头像带一圈 <code>border</code>，与背景同色（默认白色）。当头像重叠时，这圈边框就成为相邻头像之间清晰的<strong>分隔线</strong>。
+    通过 <code>--avatar-border</code> 调宽度、<code>--avatar-border-color</code> 调颜色（用于深色背景时很有用）。
+  </p>
+
+  <div class="demo" style="background:#0f172a">
+    <div>
+      <div class="label" style="color:#94a3b8">深色背景 + 深色分隔线</div>
+      <div class="avatar-group" style="--avatar-border:3px;--avatar-border-color:#0f172a">
+        <span class="avatar" style="background:#fca5a5;color:#7f1d1d">A</span>
+        <span class="avatar" style="background:#93c5fd;color:#1e3a8a">B</span>
+        <span class="avatar" style="background:#86efac;color:#14532d">C</span>
+      </div>
+    </div>
+  </div>
+<pre><code>&lt;div class="avatar-group"
+     style="--avatar-border: 3px; --avatar-border-color: #0f172a"&gt;
+  …
+&lt;/div&gt;</code></pre>
+
+  <!-- ================= hover 展开 ================= -->
+  <h2>3 · hover 展开效果</h2>
+  <p>
+    当指针悬停在<strong>整个群组</strong>上时，所有头像的 <code>margin-left</code> 过渡到正向的
+    <code>--avatar-expand-gap</code>，于是它们平滑地散开，便于辨认每一张脸。
+    此外，单独悬停某个头像会让它<strong>上浮并置顶</strong>（<code>z-index</code> + <code>translateY</code>）。
+  </p>
+
+  <div class="demo">
+    <div class="avatar-group" style="--avatar-expand-gap:8px">
+      <span class="avatar" style="background:#fca5a5;color:#7f1d1d">A</span>
+      <span class="avatar" style="background:#93c5fd;color:#1e3a8a">B</span>
+      <span class="avatar" style="background:#86efac;color:#14532d">C</span>
+      <span class="avatar" style="background:#fcd34d;color:#78350f">D</span>
+      <span class="avatar" style="background:#c4b5fd;color:#4c1d95">E</span>
+    </div>
+    <span class="label">hover 群组 → 散开；hover 单个 → 上浮</span>
+  </div>
+<pre><code>.avatar-group:hover .avatar             { margin-left: var(--avatar-expand-gap); }
+.avatar-group:hover .avatar:first-child { margin-left: 0; }
+
+.avatar-group .avatar { transition: margin-left .25s ease, transform .2s ease; }
+.avatar-group .avatar:hover { z-index: 5; transform: translateY(-4px); }</code></pre>
+
+  <!-- ================= +N 溢出 ================= -->
+  <h2>4 · “+N” 溢出计数</h2>
+  <p>当头像过多时，用一个带 <code>.avatar--more</code> 的 <code>&lt;span&gt;</code> 收尾表示剩余数量。它本身也是 <code>.avatar</code>，因此自动参与重叠与展开。</p>
+
+  <div class="demo">
+    <div class="avatar-group">
+      <span class="avatar" style="background:#fca5a5;color:#7f1d1d">A</span>
+      <span class="avatar" style="background:#93c5fd;color:#1e3a8a">B</span>
+      <span class="avatar" style="background:#86efac;color:#14532d">C</span>
+      <span class="avatar avatar--more">+5</span>
+    </div>
+  </div>
+<pre><code>&lt;div class="avatar-group"&gt;
+  &lt;span class="avatar"&gt;A&lt;/span&gt;
+  &lt;span class="avatar"&gt;B&lt;/span&gt;
+  &lt;span class="avatar"&gt;C&lt;/span&gt;
+  &lt;span class="avatar avatar--more"&gt;+5&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+
+  <!-- ================= 尺寸变体 ================= -->
+  <h2>5 · 尺寸变体</h2>
+  <p>追加 <code>.avatar-group--sm</code> 或 <code>.avatar-group--lg</code>，它们只是重新声明了相关 CSS 变量。</p>
+
+  <div class="demo" style="align-items:center">
+    <div class="avatar-group avatar-group--sm">
+      <span class="avatar" style="background:#fca5a5;color:#7f1d1d">A</span>
+      <span class="avatar" style="background:#93c5fd;color:#1e3a8a">B</span>
+      <span class="avatar avatar--more">+2</span>
+    </div>
+    <div class="avatar-group">
+      <span class="avatar" style="background:#fca5a5;color:#7f1d1d">A</span>
+      <span class="avatar" style="background:#93c5fd;color:#1e3a8a">B</span>
+      <span class="avatar avatar--more">+2</span>
+    </div>
+    <div class="avatar-group avatar-group--lg">
+      <span class="avatar" style="background:#fca5a5;color:#7f1d1d">A</span>
+      <span class="avatar" style="background:#93c5fd;color:#1e3a8a">B</span>
+      <span class="avatar avatar--more">+2</span>
+    </div>
+  </div>
+<pre><code>&lt;div class="avatar-group avatar-group--sm"&gt; … &lt;/div&gt;
+&lt;div class="avatar-group"&gt; … &lt;/div&gt;          &lt;!-- 默认 --&gt;
+&lt;div class="avatar-group avatar-group--lg"&gt; … &lt;/div&gt;</code></pre>
+
+  <!-- ================= 变量参考 ================= -->
+  <h2>CSS 变量参考</h2>
+  <table>
+    <thead>
+      <tr><th>变量</th><th>默认值</th><th>说明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>--avatar-size</code></td><td><code>40px</code></td><td>头像直径</td></tr>
+      <tr><td><code>--avatar-overlap</code></td><td><code>14px</code></td><td>重叠偏移量（负 margin 的大小）</td></tr>
+      <tr><td><code>--avatar-border</code></td><td><code>2px</code></td><td>分隔线（边框）宽度</td></tr>
+      <tr><td><code>--avatar-border-color</code></td><td><code>#ffffff</code></td><td>分隔线颜色</td></tr>
+      <tr><td><code>--avatar-expand-gap</code></td><td><code>4px</code></td><td>hover 展开后头像间距</td></tr>
+      <tr><td><code>--avatar-bg</code></td><td><code>#e2e8f0</code></td><td>占位背景色（首字母 / “+N”）</td></tr>
+      <tr><td><code>--avatar-fg</code></td><td><code>#475569</code></td><td>首字母 / “+N” 文字颜色</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip">
+    <strong>无障碍提示：</strong>给图片头像写 <code>alt</code>；纯展示性的占位头像可加
+    <code>aria-hidden="true"</code>，并在容器上用 <code>aria-label="3 位成员，另有 5 位"</code> 之类描述整体含义。
+  </div>
+
+  <h3>HTML 结构速查</h3>
+<pre><code>&lt;div class="avatar-group [avatar-group--sm|--lg]"&gt;
+  &lt;img  class="avatar" src="…" alt="…"&gt;   &lt;!-- 图片头像 --&gt;
+  &lt;span class="avatar"&gt;AB&lt;/span&gt;          &lt;!-- 首字母头像 --&gt;
+  &lt;span class="avatar avatar--more"&gt;+N&lt;/span&gt;  &lt;!-- 溢出计数 --&gt;
+&lt;/div&gt;</code></pre>
+
+  <footer>
+    .avatar-group 组件 · 纯 HTML/CSS · 直接在浏览器打开 <code>index.html</code> 即可预览。
+  </footer>
+
+</div>
+</body>
+</html>
